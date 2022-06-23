@@ -10,4 +10,5 @@
 * 然后执行rebuild_db.sh
 
 * 修改StoreServer的配置文件Install/TcpPlugin(BusPlugin,TcpPlugin_Zookpeer,BusPlugin_Zookpeer)/StoreServer.lua的数据库配置:
+
 ![DVRX5144(I{I}A}3UUQ~FNS](https://user-images.githubusercontent.com/5827943/175257951-efc329aa-2e75-423e-84c2-26c3a4a903b3.png)
