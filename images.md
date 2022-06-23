@@ -1,0 +1,1 @@
+![](https://github.com/yigao/NFShmServer/blob/master/doc/app_arch.png)
