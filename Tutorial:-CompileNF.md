@@ -30,7 +30,4 @@
     -    内网使用Bus通信,zookpeer服务器来做分布式:执行脚本CreateScript_BusPlugin_Zookpeer.sh，会生成Start.sh,Stop.sh,ReStart.sh,Alllog.sh等脚本，执行Start.sh，会一个一个启动服务器，执行Alllog.sh可以查看所有服务器的日志。
 
 
-#### 导入数据库，请在Install/Sql下得文件移动到有数据库的服务器机子上，并修改rebuild_db.sh, 修改数据库账号，密码: 
-![TEQJ)3I~Y)DJ}MPB}RHTSQ](https://user-images.githubusercontent.com/5827943/175254538-fe471f8f-bfaf-4473-993a-066a42f0a9c3.png)
 
-* 然后执行rebuild_db.sh
