@@ -6,7 +6,7 @@
 
 * [**Tutorial 1: Compile NFShmServer**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-CompileNF)
 
-* [**Tutorial 2: Import Mysql**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-StartupRedis)
+* [**Tutorial 2: Import Mysql**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-ImportMysql)
 
 * [**Tutorial 4: Startup NF**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-StartupNF)
 
