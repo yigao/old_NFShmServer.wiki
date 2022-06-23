@@ -4,7 +4,7 @@
 
 **Tutorial Chapters**:
 
-* [**Tutorial 2: Compile NF**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-CompileNF)
+* [**Tutorial 2: Compile NFShmServer](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-CompileNF)
 
 * [**Tutorial 3: Startup Redis Database**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-StartupRedis)
 
