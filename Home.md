@@ -8,7 +8,7 @@
 
 * [**Tutorial 2: Import Mysql**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-ImportMysql)
 
-* [**Tutorial 4: Startup NF**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-StartupNF)
+* [**Tutorial 4: Startup NFShmServer**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-StartupNF)
 
 * [**Tutorial 5: Login**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-Login)
 * [**Tutorial 6: Example: Chat System**](https://github.com/ketoo/NoahGameFrame/wiki/Tutorial:-ChatSystem)
