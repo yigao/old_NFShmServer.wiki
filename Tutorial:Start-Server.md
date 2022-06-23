@@ -30,3 +30,7 @@
 * AllServer模式，在plugin.lua里有一个AllServer模式，本模式在服务器代码里特殊处理，他将一次性把整个分布式服务器全部启动到同一个主进程主线程里，但是服务器仍然是分布式的，服务器之间的通讯执行和分布式部署没有区别，仍然是通过tcp或bus通讯。主要是方面平时的开发工作：
 
 ![YL7}RX6Q YKY_67O4WEQQFP](https://user-images.githubusercontent.com/5827943/175272937-5d5634cd-e798-4a22-963e-32c9ac5fe887.png)
+
+1. 启动命令：./NFPluginLoader --Server=AllServer --ID=1.1.1.1 --Config=../../Config --Plugin=../../TcpPlugin --start 注意:--Server一定要是AllServer, --ID随意, 更多的AllServer模式下情况，只能自己去看看代码了。
+
+![7E 0NUKXLFG 8@9G4FI53VD](https://user-images.githubusercontent.com/5827943/175274079-bdb42e4e-3dc9-4e0b-b888-fdd1a06cd2ec.png)
