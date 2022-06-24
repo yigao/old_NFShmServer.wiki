@@ -8,6 +8,6 @@
 
 * [**Tutorial 2: Import Mysql**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-ImportMysql)
 
-* [**Tutorial 3: Startup NFShmServer**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-StartServer)
+* [**Tutorial 3: Start NFShmServer**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-StartServer)
 
-* [**Tutorial 4: Startup NFShmServer**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-StartRobot)
+* [**Tutorial 4: Start RobotServer**](https://github.com/yigao/NFShmServer/wiki/Tutorial:-StartRobot)
