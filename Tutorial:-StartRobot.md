@@ -1,4 +1,4 @@
-## 启动机器人登录程序，调试服务器:
+## 启动机器人程序，这个机器人本来是用来压测的，里面有登录的程序，可以方面调试服务器:
 * 在windows上使用vs2017,按下F5，或执行Install/Bin/Debug/rund_allserver.bat，以allserver模式打开服务器，开启整分布式服务器。
 * 在linux上在Install/Bin/Debug目录下，运行命令:./NFPluginLoader --Server=AllServer --ID=1.1.1.1 --Config=../../Config --Plugin=../../TcpPlugin --start开启服务器
 * 在Windows执行Install/Bin/Debug/rund_robot.bat,内容:start "Robot" "NFPluginLoader.exe" "--Server=RobotServer" "--ID=1.1.1.1" "--Config=../../Config" "--Plugin=../../TcpPlugin" "--Param=33,1,127.0.0.1,7051", 来开启机器人
