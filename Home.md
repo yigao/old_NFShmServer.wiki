@@ -17,4 +17,4 @@
 
 **Concept Chapters**:
 
-* [**Chapter 1: 单个服务器进程的启动管理**](https://github.com/ketoo/NoahGameFrame/wiki/Chapter-1:-Evolution-of-NF)
+* [**Chapter 1: 单个服务器进程的启动管理**](https://github.com/yigao/NFShmServer/wiki/Chapter-1:NFPluginLoader,Plugin,Module)
