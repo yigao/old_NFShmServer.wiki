@@ -1,3 +1,10 @@
+# 整个服务器最主要的进程文件就是NFPluginLoader，以及各种各样的so文件，NFPluginLoader通过so文件的加载，实现NFCPluginManager引擎管理类对plugin类，module类的管理，查询。服务器最重要的三个类分别是:NFCPluginManager, NFIPlugin, NFIModule:
+## NFCPluginManager通过对类NFIPlugin,NFIModule的管理，来实现对整个服务器调度。
+1. NFCPluginManager存有所有的NFIPlugin,NFIModule的指针， 通过FindModule<NFIModule>()函数随时查找NFIModule实例，实现对全局业务的调度,比如:
+   FindModule<NFILogModule>()->InitLogSystem()
+   FindModule<NFIConfigModule>()->LoadConfig()
+2. NFCPluginManager的Begin函数负责服务器启动，End函数负责正规退出服务器，Execute负责服务器死循环执行，并通过每一次运行的时间控制，来实现服务器的帧频
+
 # NFPluginLoader的启动流程，NFPluginLoader.cpp有一个main函数:
 
 	`ProcessParameter(argc, argv);`
