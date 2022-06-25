@@ -5,6 +5,11 @@
    FindModule<NFIConfigModule>()->LoadConfig()
 2. NFCPluginManager的Begin函数负责服务器启动，End函数负责正规退出服务器，Execute负责服务器死循环执行，并通过每一次运行的时间控制，来实现服务器的帧频
 
+## NFIPlugin负责对一个编译成so文件的库进行组织， 每一个so文件都必须有一个类继承NFIPlugin
+
+## NFIModule是业务类的基础抽象，要想实现具体业务，就必须定义一个或几个类来继承NFIModule， 并注册到NFIPlugin类的实例中，来挂钩上NFCPluginManager系统
+
+
 # NFPluginLoader的启动流程，NFPluginLoader.cpp有一个main函数:
 
 	`ProcessParameter(argc, argv);`
