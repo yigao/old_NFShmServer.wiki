@@ -40,7 +40,7 @@
 最终时间对plugin里的负责逻辑信息的module的加载，管理，查询, 下面是Begin函数的内容，也是服务器的启动流程:
     加载所有引擎
     `LoadAllPlugin();`
-    加载所有引擎后，Awake前，完成对一些特殊类的初始化
+    加载所有引擎后，Awake前，完成对一些特殊类的初始化。 先调用NFIPlugin里的AfterLoadAllPlugin，然后调用NFIPlugin里的NFIModule的AfterLoadAllPlugin
     `AfterLoadAllPlugin();`
     Awake，先调用NFIPlugin里的Awake，然后调用NFIPlugin里的NFIModule的Awake
     `Awake();`
@@ -53,7 +53,7 @@
 
 
 ### LoadAllPlugin()函数负责加载so文件，plugin/module类。实现对module模块的管理，查询:
-* LoadAllPlugin()函数首先执行LoadKernelPlugin()函数， 加载kernelplugin, 这个引擎负责整个服务器基础服务，所以第一个加载， LoadKernelPlugin()函数内容:
+ * LoadAllPlugin()函数首先执行LoadKernelPlugin()函数， 加载kernelplugin, 这个引擎负责整个服务器基础服务，所以第一个加载， LoadKernelPlugin()函数内容:
 
   1. 首先加载日志系统，方便日志输出，由于还没有加载日志的配置，这个时候只能输出NF_LOG_SYSTEMLOG系统日志，别的引擎日志不能输出
      ((NFIPluginManager*)this)->FindModule<NFILogModule>()->InitLogSystem();
@@ -69,7 +69,10 @@
      NF_ASSERT(pConfig);
      ((NFIPluginManager*)this)->FindModule<NFITaskModule>()->InitActorThread(pConfig->mWorkThreadNum);
     
-* 加载完kernelplugin后根据plugin.lua里的引擎配置, 通过函数LoadPluginLibrary(*it)加载所有其他so文件，导入他们的plugin/module到NFCPluginManager引擎管理类中
+ * 加载完kernelplugin后根据plugin.lua里的引擎配置, 通过函数LoadPluginLibrary(*it)加载所有其他so文件，导入他们的plugin/module到NFCPluginManager引擎管理类中
+###  AfterLoadAllPlugin，加载所有引擎后，业务Awake前，完成对一些特殊类的初始化。 一般普通业务都不会用到这个类。目前只有共享内存NFCSharedMemModule的初始化用到了这个：
+![Y{_49)4$7@WH7)T@K_)GPUA](https://user-images.githubusercontent.com/5827943/175778477-441a844b-6706-4479-83b0-fdf457636b1a.png)
+
 		
 ## NFCPluginManager::GetSingletonPtr()->Execute() 服务器将死循环执行该函数， 负责服务器的主逻辑
 ## NFCPluginManager::GetSingletonPtr()->End() 负责服务器的正常退出
