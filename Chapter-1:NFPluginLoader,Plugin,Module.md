@@ -58,6 +58,7 @@ NFServerConfig* pConfig = NFConfigMgr::Instance()->GetAppConfig(NF_ST_NONE);
 NF_ASSERT(pConfig);
 ((NFIPluginManager*)this)->FindModule<NFITaskModule>()->InitActorThread(pConfig->mWorkThreadNum);
     
-
+* 加载完后根据plugin.lua里的引擎配置, 通过函数LoadPluginLibrary(*it)加载so文件，导入plugin/module
+		
 ## NFCPluginManager::GetSingletonPtr()->Execute() 服务器将死循环执行该函数， 负责服务器的主逻辑
 ## NFCPluginManager::GetSingletonPtr()->End() 负责服务器的正常退出
