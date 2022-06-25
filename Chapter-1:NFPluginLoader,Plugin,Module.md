@@ -38,39 +38,38 @@
 ## 函数ProcessParameter(argc, argv)：用来分析命令行传过来的参数，具体请看：https://github.com/yigao/NFShmServer/wiki/Chapter-10:ProcessParameter
 ## NFCPluginManager::GetSingletonPtr()->Begin() 负责服务器的启动,NFCPluginManager是服务器的加载程序NFPluginLoader只主要的类，负责对在so文件里的plugin进行加载，
 最终时间对plugin里的负责逻辑信息的module的加载，管理，查询, 下面是Begin函数的内容，也是服务器的启动流程:
-
-	`LoadAllPlugin();`
-
+    加载所有引擎
+    `LoadAllPlugin();`
+    加载所有引擎后，Awake前，完成对一些特殊类的初始化
     `AfterLoadAllPlugin();`
-
-	`Awake();`
-
-	`Init();`
-
-	`CheckConfig();`
-
-	`ReadyExecute();`
+    Awake，先调用NFIPlugin里的Awake，然后调用NFIPlugin里的NFIModule的Awake
+    `Awake();`
+    Init，先调用NFIPlugin里的Init，然后调用NFIPlugin里的NFIModule的Init
+    `Init();`
+    Init，先调用NFIPlugin里的CheckConfig，然后调用NFIPlugin里的NFIModule的CheckConfig
+    `CheckConfig();`
+    Init，先调用NFIPlugin里的ReadyExecute，然后调用NFIPlugin里的NFIModule的ReadyExecute
+    `ReadyExecute();`
 
 
 ### LoadAllPlugin()函数负责加载so文件，plugin/module类。实现对module模块的管理，查询:
 * LoadAllPlugin()函数首先执行LoadKernelPlugin()函数， 加载kernelplugin, 这个引擎负责整个服务器基础服务，所以第一个加载， LoadKernelPlugin()函数内容:
 
-首先加载日志系统，方便日志输出，由于还没有加载日志的配置，这个时候只能输出NF_LOG_SYSTEMLOG系统日志，别的引擎日志不能输出
-((NFIPluginManager*)this)->FindModule<NFILogModule>()->InitLogSystem();
+  1. 首先加载日志系统，方便日志输出，由于还没有加载日志的配置，这个时候只能输出NF_LOG_SYSTEMLOG系统日志，别的引擎日志不能输出
+     ((NFIPluginManager*)this)->FindModule<NFILogModule>()->InitLogSystem();
 
-加载服务器配置，包过加载plugin.lua系统引擎so文件配置，LogConfig.lua日志系统配置，具体的服务器类似GameServer.lua的配置
-((NFIPluginManager*)this)->FindModule<NFIConfigModule>()->LoadConfig();
+  2. 加载服务器配置，包过加载plugin.lua系统引擎so文件配置，LogConfig.lua日志系统配置，具体的服务器类似GameServer.lua的配置
+     ((NFIPluginManager*)this)->FindModule<NFIConfigModule>()->LoadConfig();
 
-根据加载的日志系统的配置，完成日志系统的初始化
+  3. 根据加载的日志系统的配置，完成日志系统的初始化
+     ((NFIPluginManager*)this)->FindModule<NFILogModule>()->SetDefaultLogConfig();
 
-((NFIPluginManager*)this)->FindModule<NFILogModule>()->SetDefaultLogConfig();
-
-根据服务器配置，初始化系统的actor多线程系统，配置线程数量
-NFServerConfig* pConfig = NFConfigMgr::Instance()->GetAppConfig(NF_ST_NONE);
-NF_ASSERT(pConfig);
-((NFIPluginManager*)this)->FindModule<NFITaskModule>()->InitActorThread(pConfig->mWorkThreadNum);
+  4. 根据服务器配置，初始化系统的actor多线程系统，配置线程数量
+     NFServerConfig* pConfig = NFConfigMgr::Instance()->GetAppConfig(NF_ST_NONE);
+     NF_ASSERT(pConfig);
+     ((NFIPluginManager*)this)->FindModule<NFITaskModule>()->InitActorThread(pConfig->mWorkThreadNum);
     
-* 加载完后根据plugin.lua里的引擎配置, 通过函数LoadPluginLibrary(*it)加载so文件，导入plugin/module
+* 加载完kernelplugin后根据plugin.lua里的引擎配置, 通过函数LoadPluginLibrary(*it)加载所有其他so文件，导入他们的plugin/module到NFCPluginManager引擎管理类中
 		
 ## NFCPluginManager::GetSingletonPtr()->Execute() 服务器将死循环执行该函数， 负责服务器的主逻辑
 ## NFCPluginManager::GetSingletonPtr()->End() 负责服务器的正常退出
