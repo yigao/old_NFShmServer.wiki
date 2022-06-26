@@ -12,5 +12,5 @@
 * REGISTER_SHM_OBJ(NFWorldPlayerMgr, EOT_WORLD_PLAYER_MGR_ID, 1) 表示给NFWorldPlayerMgr分配一个共享内存实例, 这个类只需要一个，他是用来实现对NFWorldPlayer管理的封装。
 
 ## AllocShm() 分配共享内存, 通过linux/win上创建共享内存的函数，创建一块计算好大小的共享内存，保留头部指针, 主要实现在函数CreateShareMem中，具体详细请看:
-
+   https://github.com/yigao/NFShmServer/wiki/Chapter-11:CreateShareMem
 ##  
