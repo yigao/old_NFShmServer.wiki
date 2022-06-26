@@ -1,0 +1,1 @@
+# 对一个共享内存类的初始化分配过程，NFShmObjSeg::SetAndInitObj
