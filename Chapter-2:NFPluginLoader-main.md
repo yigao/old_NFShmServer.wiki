@@ -65,10 +65,16 @@
     
  * 加载完kernelplugin后根据plugin.lua里的引擎配置, 通过函数LoadPluginLibrary(*it)加载所有其他so文件，导入他们的plugin/module到NFCPluginManager引擎管理类中
 ###  AfterLoadAllPlugin，加载所有引擎后，业务Awake前，完成对一些特殊类的初始化。 一般普通业务都不会用到这个类。目前只有共享内存NFCSharedMemModule的初始化用到了这个：
-     ![Y{_49)4$7@WH7)T@K_)GPUA](https://user-images.githubusercontent.com/5827943/175778477-441a844b-6706-4479-83b0-fdf457636b1a.png)
-     详情参考共享内存的初始化:https://github.com/yigao/NFShmServer/wiki/Chapter-10:Shm-Init
-### Awake(),Init(),CheckConfig(),ReadyExecute() 均是在服务器进入循环前，对服务器的业务初始化检查。均是先调用NFIPlugin里的函数，然后调用NFIPlugin里的NFIModule的函 
-    数。执行循序Awake()->Init()->CheckConfig()->ReadyExecute()。 Awake主要用来注册业务协议对应的实现函数，Init,CheckConfig,ReadyExecute等功能需要程序员自定义，
-    根据需要来
+![Y{_49)4$7@WH7)T@K_)GPUA](https://user-images.githubusercontent.com/5827943/175778477-441a844b-6706-4479-83b0-fdf457636b1a.png)
+
+详情参考共享内存的初始化:https://github.com/yigao/NFShmServer/wiki/Chapter-10:Shm-Init
+
+### Awake(),Init(),CheckConfig(),ReadyExecute() 均是在服务器进入循环前，对服务器的业务初始化检查。
+  均是先调用NFIPlugin里的函数，然后调用NFIPlugin里的NFIModule的函数。
+
+  执行顺序Awake()->Init()->CheckConfig()->ReadyExecute()。 
+
+  Awake主要用来注册业务协议对应的实现函数。Init,CheckConfig,ReadyExecute等功能需要程序员自定义，根据需要来
+
 ## NFCPluginManager::GetSingletonPtr()->Execute() 服务器将死循环执行该函数， 负责服务器的主逻辑
 ## NFCPluginManager::GetSingletonPtr()->End() 负责服务器的正常退出
