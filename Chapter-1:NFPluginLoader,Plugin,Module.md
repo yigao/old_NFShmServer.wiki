@@ -27,6 +27,6 @@
 
         REGISTER_MODULE(m_pPluginManager, NFIWorldPlayerModule, NFCWorldPlayerModule);
 
-   注册后，就可以通过FindModule<NFIWorldPlayerModule>来调用到这个module
+   注册后，就可以通过`FindModule<NFIWorldPlayerModule>`来调用到这个module
 
 
