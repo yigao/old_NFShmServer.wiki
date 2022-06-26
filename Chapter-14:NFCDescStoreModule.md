@@ -1,0 +1,1 @@
+# 用来加载Excel配置数据类NFCDescStoreModule的详情介绍，数据来源可以使Excel转换出的bin文件，也可以使导入到mysql的数据表.
