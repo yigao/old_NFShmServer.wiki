@@ -10,3 +10,7 @@
 * REGISTER_SHM_OBJ_WITH_HASH(NFWorldPlayer, EOT_WORLD_PLAYER_ID, maxOnlinePlayerNum); 表示给共享内存类NFWorldPlayer在位置索引EOT_WORLD_PLAYER_ID, 分配 
   maxOnlinePlayerNum个数目的共享内存实例。EOT_WORLD_PLAYER_ID类索引ID
 * REGISTER_SHM_OBJ(NFWorldPlayerMgr, EOT_WORLD_PLAYER_MGR_ID, 1) 表示给NFWorldPlayerMgr分配一个共享内存实例, 这个类只需要一个，他是用来实现对NFWorldPlayer管理的封装。
+
+## AllocShm() 分配共享内存, 通过linux/win上创建共享内存的函数，创建一块计算好大小的共享内存，保留头部指针, 主要实现在函数CreateShareMem中，具体详细请看:
+
+##  
