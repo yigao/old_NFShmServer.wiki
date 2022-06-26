@@ -55,3 +55,4 @@
    InitShmObjectGlobal直接对类实例化一个对象出来。比较重要的单件类有NFGlobalID,NFShmTimerManager,NFTransMng,NFDBObjMgr,这些类的详细介绍见：
    
 ## NFCDescStoreModule::Initialize 对用来加载Excel内容的(也可以来自mysql数据库的）共享内存类进行初始化。NFCDescStoreModule类详情见:
+   https://github.com/yigao/NFShmServer/wiki/Chapter-14:NFCDescStoreModule
