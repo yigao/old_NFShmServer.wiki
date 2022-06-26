@@ -36,19 +36,25 @@
 
 	`return 0;`
 ## 函数ProcessParameter(argc, argv)：用来分析命令行传过来的参数，具体请看：https://github.com/yigao/NFShmServer/wiki/Chapter-10:ProcessParameter
+
 ## NFCPluginManager::GetSingletonPtr()->Begin() 负责服务器的启动,NFCPluginManager是服务器的加载程序NFPluginLoader只主要的类，负责对在so文件里的plugin进行加载，
 最终时间对plugin里的负责逻辑信息的module的加载，管理，查询, 下面是Begin函数的内容，也是服务器的启动流程:
-    加载所有引擎
+
     `LoadAllPlugin();`
+
     加载所有引擎后，Awake前，完成对一些特殊类的初始化。 先调用NFIPlugin里的AfterLoadAllPlugin，然后调用NFIPlugin里的NFIModule的AfterLoadAllPlugin
     `AfterLoadAllPlugin();`
+
     Awake，先调用NFIPlugin里的Awake，然后调用NFIPlugin里的NFIModule的Awake
     `Awake();`
+
     Init，先调用NFIPlugin里的Init，然后调用NFIPlugin里的NFIModule的Init
     `Init();`
-    Init，先调用NFIPlugin里的CheckConfig，然后调用NFIPlugin里的NFIModule的CheckConfig
+
+    CheckConfig，先调用NFIPlugin里的CheckConfig，然后调用NFIPlugin里的NFIModule的CheckConfig
     `CheckConfig();`
-    Init，先调用NFIPlugin里的ReadyExecute，然后调用NFIPlugin里的NFIModule的ReadyExecute
+
+    ReadyExecute，先调用NFIPlugin里的ReadyExecute，然后调用NFIPlugin里的NFIModule的ReadyExecute
     `ReadyExecute();`
 
 
