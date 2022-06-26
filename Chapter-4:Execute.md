@@ -9,68 +9,27 @@
         {
             it->second->Execute();
         }
-## 第二部分代码如下，m_bFixedFrame代表是否采用固定帧频，固定帧频采用30fps，即一秒30帧，一帧大概33毫秒，如果业务消耗一帧不到33毫秒，其余时间sleep，用来节约cpu。
-   如果不采用固定针，服务器每运行一次Execute，处理好这一次所有业务后，sleep一段时间m_idleSleepUs，m_idleSleepUs来自服务器配置
-	//采用固定帧率
-	endTime = NFTime::Tick();
-	uint32_t cost = static_cast<uint32_t>(endTime > startTime ? (endTime - startTime) : 0);
-	if (m_bFixedFrame)
-    {
-        uint32_t sleepTime = m_nFrameTime > cost ? (m_nFrameTime - cost) : 0;
-        if (sleepTime > 0)
-        {
-            NFSLEEP(sleepTime*1000);
-        }
-        else
-        {
-            if (cost >= 40 && cost <= 200)
-            {
-                if (!IsLoadAllServer())
-                {
-                    NFLogWarning(NF_LOG_PLUGIN_MANAGER, 0, "mainthread:{} frame timeout:{}", NFCommon::tostr(std::this_thread::get_id()), cost);
+## 第二部分代码如下:
+   m_bFixedFrame代表是否采用固定帧频，固定帧频采用30fps，即一秒30帧，一帧大概33毫秒，如果业务消耗一帧不到33毫秒，其余时间sleep，
+   用来节约cpu,如果超过了33毫秒, 强制sleep一毫秒时间.
 
-                }
-            }
-            else if (cost > 200)
+   如果不采用固定针，服务器每运行一次Execute，处理好这一次所有业务后，sleep一段时间m_idleSleepUs，m_idleSleepUs来自服务器配置
+	
+	
+        uint32_t cost = static_cast<uint32_t>(endTime > startTime ? (endTime - startTime) : 0);
+        if (m_bFixedFrame)
+        {
+            uint32_t sleepTime = m_nFrameTime > cost ? (m_nFrameTime - cost) : 0;
+            if (sleepTime > 0)
             {
-                if (!IsLoadAllServer())
-                {
-                    NFLogError(NF_LOG_PLUGIN_MANAGER, 0, "mainthread:{} frame timeout:{}, something wrong", NFCommon::tostr(std::this_thread::get_id()), cost);
-                    //PrintProfiler();
-                }
+               NFSLEEP(sleepTime*1000);
             }
             else
             {
-                NFSLEEP(1000);
-            }
-        }
-    }
-    else
-    {
-        if (cost >= 40 && cost <= 200)
-        {
-            if (!IsLoadAllServer())
-            {
-                NFLogWarning(NF_LOG_PLUGIN_MANAGER, 0, "mainthread:{} frame timeout:{}", NFCommon::tostr(std::this_thread::get_id()), cost);
-            }
-        }
-        else if (cost > 200)
-        {
-            if (!IsLoadAllServer())
-            {
-                NFLogError(NF_LOG_PLUGIN_MANAGER, 0, "mainthread:{} frame timeout:{}, something wrong", NFCommon::tostr(std::this_thread::get_id()), cost);
-                //PrintProfiler();
+              NFSLEEP(1000);
             }
         }
         else
         {
-            if (IsLoadAllServer())
-            {
-                NFSLEEP(1000);
-            }
-            else
-            {
-                NFSLEEP(m_idleSleepUs);
-            }
+            NFSLEEP(m_idleSleepUs);
         }
-    }
