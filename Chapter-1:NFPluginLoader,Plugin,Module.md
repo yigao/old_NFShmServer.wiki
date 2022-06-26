@@ -11,6 +11,7 @@
 ## NFIPlugin负责对一个编译成so文件的库进行组织， 每一个so文件都必须有一个类继承NFIPlugin， 比如：
    
    ![`XY@%_FODL (TA0S$)OEJ12](https://user-images.githubusercontent.com/5827943/175803800-54274294-3bd9-4edb-89fa-66a1220c1230.png)
+
    继承NFIPlugin的类都比较简单，没有复杂业务，只需实现这几个函数即可，最重要的就是Install,InitShmObjectRegister
    * Install用来注册module
      
