@@ -1,0 +1,1 @@
+# 介绍共享内存自带的几个重要的类：NFGlobalID,NFShmTimerManager,NFTransMng,NFDBObjMgr
