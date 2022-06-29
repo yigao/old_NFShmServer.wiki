@@ -60,7 +60,15 @@
   编译好后执行，参数为--Server=TestServer --ID=1.1.1.1 --Config=../../Config --Plugin=../../TcpPlugin --start, 执行结果:
 ![6}JL5@7E{U4%T3X)`MUB9NV](https://user-images.githubusercontent.com/5827943/176366410-215714f0-9093-42cd-a809-9f6397700d75.png)
   但是这样使用不怎么方便，所以使用类NFLogMgr对`FindModule<NFILogModule>()`做了封装，又使用宏NFLogTrace,NFLogDebug...等进行了封装，实际使用的时候可以在任何地方使用，使用方法：
+
        void NFCTestModule::testLog()
        {
            NFLogTrace(NF_LOG_SYSTEMLOG, 0, "hello world {}", "logmodule");
        }
+  其中NFLogTrace是日志出书级别，日志系统输出级别，共分为5个大的级别：NFLogTrace，NFLogDebug, NFLogInfo, NFLogError,NFLogFatal
+  NF_LOG_SYSTEMLOG是日志的输出的小等级：
+
+![H(P_{4FAMHHRI{F0_FK_QL4](https://user-images.githubusercontent.com/5827943/176368853-72d14991-39bd-4183-9c89-8bea682b9c45.png)
+
+          
+  根据plugin来区分的小的级别, 日志的配置在LogConfig.lua里，可以在里面修改输出日志的行为.
