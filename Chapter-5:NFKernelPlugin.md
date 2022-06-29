@@ -59,3 +59,8 @@
        }
   编译好后执行，参数为--Server=TestServer --ID=1.1.1.1 --Config=../../Config --Plugin=../../TcpPlugin --start, 执行结果:
 ![6}JL5@7E{U4%T3X)`MUB9NV](https://user-images.githubusercontent.com/5827943/176366410-215714f0-9093-42cd-a809-9f6397700d75.png)
+  但是这样使用不怎么方便，所以使用类NFLogMgr对`FindModule<NFILogModule>()`做了封装，又使用宏NFLogTrace,NFLogDebug...等进行了封装，实际使用的时候可以在任何地方使用，使用方法：
+       void NFCTestModule::testLog()
+       {
+           NFLogTrace(NF_LOG_SYSTEMLOG, 0, "hello world {}", "logmodule");
+       }
