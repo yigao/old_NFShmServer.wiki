@@ -99,5 +99,5 @@
  
  输出只有10000的日志:
 
-     ![JU5A450NRCWXJB@@J%_ 3$6](https://user-images.githubusercontent.com/5827943/176372302-197b89ab-f7a9-4567-af76-48c7f16b43a6.png)
+![JU5A450NRCWXJB@@J%_ 3$6](https://user-images.githubusercontent.com/5827943/176372302-197b89ab-f7a9-4567-af76-48c7f16b43a6.png)
 
