@@ -77,4 +77,27 @@
 
 ![SV`VMFRKIS6~_1OO0TE4DIT](https://user-images.githubusercontent.com/5827943/176369677-d74e0796-8f6d-473e-b33d-1746fdfb881f.png)
 
-你可以单独修改每个引擎plugin的日志输出，可以通过guid=？,来只打印一个玩家或一群玩家的日志
+ 你可以单独修改每个引擎plugin的日志输出，可以通过guid=？,来只打印一个玩家或一群玩家的日志,比如:
+ 你想对应testplugin独有的日志，你可以先修改配置文件， 让NFLogId.NF_LOG_TEST_PLUGIN, display=true
+
+        {logid = NFLogId.NF_LOG_TEST_PLUGIN, display=false, level=0, logname = "NFTestPlugin", guid = 0, desc = "test引擎LOG"}
+  改为:
+
+        {logid = NFLogId.NF_LOG_TEST_PLUGIN, display=true, level=0, logname = "NFTestPlugin", guid = 10000, desc = "test引擎LOG"},
+
+ 代码:
+    
+![AG4T673($SY9TPV1B0N`(8K](https://user-images.githubusercontent.com/5827943/176371592-b2a82670-3c4a-4d66-8963-4589199fa56f.png)
+
+ 输出:
+ 
+![K{7~ER97N~U QB9BJ6W({QG](https://user-images.githubusercontent.com/5827943/176371760-650aab27-f95c-4a40-9eaf-7a3b968cdf05.png)
+
+ guid=10000, 只打印guid=10000的日志:
+
+           {logid = NFLogId.NF_LOG_TEST_PLUGIN, display=true, level=0, logname = "NFTestPlugin", guid = 10000, desc = "test引擎LOG"},
+ 
+ 输出只有10000的日志:
+
+     ![JU5A450NRCWXJB@@J%_ 3$6](https://user-images.githubusercontent.com/5827943/176372302-197b89ab-f7a9-4567-af76-48c7f16b43a6.png)
+
