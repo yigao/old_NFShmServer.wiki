@@ -72,3 +72,9 @@
 
           
   根据plugin来区分的小的级别, 日志的配置在LogConfig.lua里，可以在里面修改输出日志的行为.
+
+![61VB$3 V H1QJMTVCHW}6Y4](https://user-images.githubusercontent.com/5827943/176369519-5f85086a-9c46-4794-872f-0e7a0a0df158.png)
+
+![SV`VMFRKIS6~_1OO0TE4DIT](https://user-images.githubusercontent.com/5827943/176369677-d74e0796-8f6d-473e-b33d-1746fdfb881f.png)
+
+你可以单独修改每个引擎plugin的日志输出，可以通过guid=？,来只打印一个玩家或一群玩家的日志
