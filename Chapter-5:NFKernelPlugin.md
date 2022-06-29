@@ -1,1 +1,61 @@
-# NFKernelPlugin作为一个使用服务器必须加载启动的类，提供了服务器大部分基础服务。
+# NFKernelPlugin作为一个使用服务器必须加载启动的类，提供了服务器大部分基础服务。这里使用NFCTestModule写部分代码，来介绍NFKernelPlugin
+       class NFCTestModule : public NFIModule
+       {
+       public:
+           explicit NFCTestModule(NFIPluginManager* p);
+           virtual ~NFCTestModule();
+           virtual bool Awake() override;
+           virtual bool Init() override;
+	   virtual bool Execute() override;
+           virtual bool BeforeShut() override;
+           virtual bool Shut() override;
+       };
+
+       NFCTestModule::NFCTestModule(NFIPluginManager* p):NFIModule(p)
+       {
+       }
+
+       NFCTestModule::~NFCTestModule()
+       {
+       }
+
+       bool NFCTestModule::Awake()
+       {
+           return true;
+       }
+
+       bool NFCTestModule::Init()
+       {
+          return true;
+       }
+
+       bool NFCTestModule::Execute()
+       {
+           return true;
+       }
+
+       bool NFCTestModule::BeforeShut()
+       {
+          return true;
+       }
+
+       bool NFCTestModule::Shut()
+       {
+          return true;
+       }
+
+## NFCLogModule模块
+   作为服务器的日志系统，里面封装spdlog日志，并且在服务器加载完NFKernelPlugin.so文件，就立马完成了初始化，可以在所有module在构建函数，awake函数里面直接打印日志, 直接使用方法, 在NFCTestModule加入函数testLog, 放在Awake里执行:
+
+       bool NFCTestModule::Awake()
+       {
+          testLog();
+          return true;
+       }
+
+       void NFCTestModule::testLog()
+       {
+          FindModule<NFILogModule>()->Log(NLL_TRACE_NORMAL, NFSourceLoc{ NFLOG_FILE_BASENAME(__FILE__), __LINE__, NF_MACRO_FUNCTION }, NF_LOG_SYSTEMLOG, 0, "hello world {}", "logmodule");
+       }
+  编译好后执行，参数为--Server=TestServer --ID=1.1.1.1 --Config=../../Config --Plugin=../../TcpPlugin --start, 执行结果:
+![6}JL5@7E{U4%T3X)`MUB9NV](https://user-images.githubusercontent.com/5827943/176366410-215714f0-9093-42cd-a809-9f6397700d75.png)
