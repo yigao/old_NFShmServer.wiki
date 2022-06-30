@@ -45,5 +45,6 @@
        }
 编译好后执行，参数为--Server=TestServer --ID=1.1.1.1 --Config=../../Config --Plugin=../../TcpPlugin --start
 * [**NFCLogModule模块: 日志系统**](https://github.com/yigao/NFShmServer/wiki/Chapter-20:NFCLogModule)
+* [**NFCConfigModule模块: 加载配置系统**](https://github.com/yigao/NFShmServer/wiki/Chapter-21:NFCConfigModule)
 
    
