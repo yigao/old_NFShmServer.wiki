@@ -47,3 +47,4 @@
 * [**NFCLogModule模块: 日志系统**](https://github.com/yigao/NFShmServer/wiki/Chapter-20:NFCLogModule)
 * [**NFCConfigModule模块: 加载配置系统**](https://github.com/yigao/NFShmServer/wiki/Chapter-21:NFCConfigModule)
 * [**NFCTimerModule模块: 定时器系统**](https://github.com/yigao/NFShmServer/wiki/Chapter-22:NFCTimerModule)
+* [**NFCEventModule模块: 事件系统**](https://github.com/yigao/NFShmServer/wiki/Chapter-23:NFCEventModule)
